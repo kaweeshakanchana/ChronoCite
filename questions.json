@@ -1,5 +1,5 @@
 {
-  "title": "Catalist Agentic AI Intern build test: meeting memory",
+  "title": "ChronoCite benchmark: temporal meeting memory",
   "source": "AMI Meeting Corpus, CC BY 4.0 (https://groups.inf.ed.ac.uk/ami/corpus/). 138 meetings from 35 design teams; each team met up to four times (meetings a, b, c, d) to design a TV remote control.",
   "instructions": [
     "Build a system that turns the transcripts in transcripts/ into memory you can query: decisions and how they change over time, who said what, commitments and whether they were followed up, and numbers.",

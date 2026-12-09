@@ -1,1 +1,1 @@
-"""Self-evaluation and DeepEval benchmark package for the Catalist Temporal RAG pipeline."""
+"""Self-evaluation and DeepEval benchmark package for the ChronoCite Temporal RAG pipeline."""

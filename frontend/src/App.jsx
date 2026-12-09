@@ -23,6 +23,12 @@ const MEETING_LABELS = {
   4: '4.0 — Meeting d (Detailed)',
 };
 
+const SAMPLE_LIVE_QUESTIONS = [
+  'How did team ES2002 change their decision on the LCD screen and speech recognition?',
+  'What did team TS3012 finally decide about the remote control casing material and shape?',
+  'Which energy source did team IS1008 settle on across their meetings?',
+];
+
 function parseBriefSections(briefText) {
   if (!briefText) return [];
   const rawSections = briefText.split(/\n(?=##\s+)/g);
@@ -219,7 +225,7 @@ export default function App() {
   if (loading) {
     return (
       <div className="app-shell">
-        <div className="qa-card">Loading Catalist Bi-Temporal RAG Telemetry...</div>
+        <div className="qa-card">Loading ChronoCite Bi-Temporal RAG Telemetry...</div>
       </div>
     );
   }
@@ -244,7 +250,7 @@ export default function App() {
             <Layers size={22} />
           </div>
           <div>
-            <h1>Catalist Bi-Temporal RAG & Verbatim Citation Console</h1>
+            <h1>ChronoCite Bi-Temporal RAG & Verbatim Citation Console</h1>
             <div className="brand-subtitle">
               AMI Meeting Corpus (138 Meetings • 35 Teams • 35,381 Qdrant Vectors • RapidFuzz &ge; 95.0 Gate)
             </div>
@@ -390,6 +396,24 @@ export default function App() {
                   Reset (LIVE_Q01)
                 </button>
               )}
+            </div>
+
+            <div className="badge-group" style={{ flexWrap: 'wrap', gap: '8px' }}>
+              {SAMPLE_LIVE_QUESTIONS.map((sampleQ, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className="badge badge-indigo"
+                  style={{ cursor: 'pointer', border: 'none' }}
+                  disabled={liveLoading}
+                  onClick={() => {
+                    setLiveQuestion(sampleQ);
+                    handleRunLiveQuery(sampleQ);
+                  }}
+                >
+                  Try: {sampleQ}
+                </button>
+              ))}
             </div>
           </div>
 

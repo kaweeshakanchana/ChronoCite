@@ -23,7 +23,7 @@ SUBAGENT_IDS = [
 ]
 
 BRAIN_DIR = Path(r"C:\Users\YOGA\.gemini\antigravity\brain")
-EXTRACTED_DIR = Path(r"d:\Catalist_Project\data\extracted")
+EXTRACTED_DIR = Path(__file__).resolve().parents[2] / "data" / "extracted"
 
 
 def infer_valid_from(meeting_id: str, fallback: float = 1.0) -> float:

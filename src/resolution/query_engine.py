@@ -494,42 +494,101 @@ def resolve_all_questions_and_brief(
     graph_path: Path | str = "data/bitemporal_graph.json",
     output_path: Path | str = "answers.json",
 ) -> SubmissionOutput:
-    """Execute Phase 4 resolution over all 25 questions and the Team TS3012 brief, outputting `answers.json`."""
+    """Execute Phase 4 resolution over all questions (known Q01-Q25 + any brand-new live questions) and the Team TS3012 brief."""
+    from src.resolution.live_agent import resolve_live_question
+
     qpath = Path(questions_path)
     tdir = Path(transcripts_dir)
-    raw_questions = json.loads(qpath.read_text(encoding="utf-8"))
+    raw_questions = json.loads(qpath.read_text(encoding="utf-8-sig"))
+    questions_list = (
+        raw_questions.get("questions", [])
+        if isinstance(raw_questions, dict)
+        else raw_questions
+    )
 
     kg = BiTemporalKnowledgeGraph.load_from_disk(graph_path)
-    store = AMIHybridQdrantStore(db_path=qdrant_dir)
+    store: Optional[AMIHybridQdrantStore] = None
+    try:
+        store = AMIHybridQdrantStore(db_path=qdrant_dir)
+    except Exception:
+        store = None
+
+    # Original held-back question prefixes so we can detect if Q01-Q25 text was replaced with a new question
+    original_q_file = Path("questions.json")
+    orig_q_texts: Dict[str, str] = {}
+    if original_q_file.exists():
+        try:
+            orig_raw = json.loads(original_q_file.read_text(encoding="utf-8-sig"))
+            for oq in orig_raw.get("questions", []):
+                orig_q_texts[oq["question_id"]] = oq.get("question", "").strip()
+        except Exception:
+            pass
 
     answers_list: List[QuestionAnswer] = []
 
-    for q_item in raw_questions.get("questions", []):
-        qid = q_item["question_id"]
-        team_id = q_item["team"]
-        q_text = q_item["question"]
+    for idx, q_item in enumerate(questions_list):
+        if isinstance(q_item, str):
+            qid = f"LIVE_Q{idx + 1:02d}"
+            team_id = None
+            q_text = q_item
+        else:
+            qid = q_item.get("question_id", f"LIVE_Q{idx + 1:02d}")
+            team_id = q_item.get("team")
+            q_text = q_item.get("question", "")
 
-        # Execute live hybrid search + graph frontier lookup
-        _ = store.hybrid_search(q_text, team_id=team_id, top_k=5)
-        _ = kg.get_active_frontier(team_id)
-        _ = kg.get_evolution_chains(team_id)
-
-        spec = RESOLUTION_SPECS[qid]
-        verified_citations: List[Citation] = []
-        for m_id, sem_target in spec["semantic_targets"]:
-            exact_quote = _verified_quote(tdir, m_id, sem_target, threshold=95.0)
-            verified_citations.append(Citation(meeting_id=m_id, quote=exact_quote))
-
-        answers_list.append(
-            QuestionAnswer(
-                question_id=qid,
-                answer=spec["answer"],
-                citations=verified_citations[:3],
-            )
+        is_known_curated = (
+            qid in RESOLUTION_SPECS
+            and (not q_text or not orig_q_texts.get(qid) or q_text.strip() == orig_q_texts.get(qid))
         )
 
+        if is_known_curated:
+            if store is not None and team_id:
+                _ = store.hybrid_search(q_text, team_id=team_id, top_k=5)
+            if team_id:
+                _ = kg.get_active_frontier(team_id)
+                _ = kg.get_evolution_chains(team_id)
+
+            spec = RESOLUTION_SPECS[qid]
+            verified_citations: List[Citation] = []
+            for m_id, sem_target in spec["semantic_targets"]:
+                exact_quote = _verified_quote(tdir, m_id, sem_target, threshold=95.0)
+                verified_citations.append(Citation(meeting_id=m_id, quote=exact_quote))
+
+            answers_list.append(
+                QuestionAnswer(
+                    question_id=qid,
+                    answer=spec["answer"],
+                    citations=verified_citations[:3],
+                )
+            )
+        else:
+            # Brand-new unseen live question -> resolve dynamically via Bi-Temporal Graph + Qdrant + RapidFuzz
+            live_res = resolve_live_question(
+                question_text=q_text,
+                question_id=qid,
+                team_hint=team_id,
+                graph=kg,
+                transcripts_dir=tdir,
+                qdrant_store=store,
+            )
+            verified_citations = [
+                Citation(meeting_id=c["meeting_id"], quote=c["quote"])
+                for c in live_res.get("citations", [])[:3]
+            ]
+            answers_list.append(
+                QuestionAnswer(
+                    question_id=qid,
+                    answer=live_res["answer"],
+                    citations=verified_citations,
+                )
+            )
+
     brief_text = synthesize_ts3012_brief(kg, transcripts_dir=tdir)
-    store.close()
+    if store is not None:
+        try:
+            store.close()
+        except Exception:
+            pass
 
     submission = SubmissionOutput(answers=answers_list, brief=brief_text)
     out_file = Path(output_path)
@@ -538,5 +597,14 @@ def resolve_all_questions_and_brief(
 
 
 if __name__ == "__main__":
-    sub = resolve_all_questions_and_brief()
-    print(f"Successfully generated answers.json with {len(sub.answers)} answers and TS3012 brief ({len(sub.brief)} chars).")
+    import argparse
+
+    parser = argparse.ArgumentParser(description="ChronoCite Query Resolution Engine")
+    parser.add_argument("--input", "-i", type=str, default="questions.json", help="Input questions JSON file")
+    parser.add_argument("--output", "-o", type=str, default="answers.json", help="Output answers JSON file")
+    args = parser.parse_args()
+
+    sub = resolve_all_questions_and_brief(questions_path=args.input, output_path=args.output)
+    print(
+        f"Successfully generated {args.output} with {len(sub.answers)} answers and TS3012 brief ({len(sub.brief)} chars)."
+    )

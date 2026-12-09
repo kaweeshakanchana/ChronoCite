@@ -139,7 +139,7 @@ class QuestionAnswer(BaseModel):
 
 
 class SubmissionOutput(BaseModel):
-    """Root schema for answers.json required by the Catalist build test."""
+    """Root schema for answers.json required by the ChronoCite benchmark."""
 
     answers: List[QuestionAnswer]
     brief: str

@@ -17,3 +17,8 @@ frontend/dist/
 .env
 .DS_Store
 Thumbs.db
+
+# Third-party assessment brief (kept local only, not published)
+*_Build_Test*.pdf
+.vercel
+.env*

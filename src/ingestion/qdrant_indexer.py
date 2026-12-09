@@ -18,8 +18,12 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
-from qdrant_client import QdrantClient
-from qdrant_client.http import models as qmodels
+try:
+    from qdrant_client import QdrantClient
+    from qdrant_client.http import models as qmodels
+except ImportError:  # Optional in serverless environments without local Qdrant
+    QdrantClient = None  # type: ignore[assignment]
+    qmodels = None  # type: ignore[assignment]
 
 from src.models.schemas import TeamExtractionBundle, TranscriptDocument
 
@@ -96,6 +100,8 @@ class AMIHybridQdrantStore:
     """Manages the persistent Qdrant collection and hybrid search for AMI meeting transcripts."""
 
     def __init__(self, db_path: Path | str = "data/qdrant_db") -> None:
+        if QdrantClient is None:
+            raise ImportError("qdrant-client is not installed in this environment")
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.client = QdrantClient(path=str(self.db_path))

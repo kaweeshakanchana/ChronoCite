@@ -10,7 +10,7 @@ const pythonExe = 'C:\\Users\\YOGA\\AppData\\Local\\Programs\\Python\\Python313\
 
 function liveAgentApiPlugin() {
   return {
-    name: 'catalist-live-agent-api',
+    name: 'chronocite-live-agent-api',
     configureServer(server) {
       server.middlewares.use('/api/live-query', (req, res) => {
         if (req.method !== 'POST') {

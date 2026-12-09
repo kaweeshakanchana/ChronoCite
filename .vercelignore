@@ -1,0 +1,17 @@
+.git
+.pytest_cache
+.deepeval
+__pycache__
+*.pyc
+data/qdrant_db
+data/extracted
+data/bitemporal_graph.cypher
+frontend/node_modules
+frontend/dist
+frontend/.vercel
+frontend/.env.local
+tests
+*.pdf
+*.svg
+.env
+.env.local

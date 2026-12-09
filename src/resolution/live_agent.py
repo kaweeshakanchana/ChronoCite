@@ -182,8 +182,19 @@ def _query_qdrant_live(
     team_id: Optional[str] = None,
     top_k: int = 8,
     qdrant_path: str | Path = "data/qdrant_db",
+    existing_store: Optional[AMIHybridQdrantStore] = None,
 ) -> List[Dict[str, Any]]:
     """Query the persistent Qdrant vector store (35,381 points) with filterable HNSW + RRF."""
+    if existing_store is not None:
+        try:
+            return existing_store.hybrid_search(
+                query=question_text,
+                team_id=team_id,
+                top_k=top_k,
+            )
+        except Exception:
+            return []
+
     db_dir = Path(qdrant_path)
     if not db_dir.exists():
         return []
@@ -212,6 +223,7 @@ def resolve_live_question(
     team_hint: Optional[str] = None,
     graph: Optional[BiTemporalKnowledgeGraph] = None,
     transcripts_dir: str | Path = "transcripts",
+    qdrant_store: Optional[AMIHybridQdrantStore] = None,
 ) -> Dict[str, Any]:
     """Dynamically resolve any unseen multi-hop question using Qdrant Hybrid Search + Bi-Temporal Graph + RapidFuzz."""
     t0 = time.perf_counter()
@@ -222,7 +234,12 @@ def resolve_live_question(
     team_id = _detect_team_id(question_text, graph, team_hint=team_hint)
 
     # Execute live Qdrant hybrid vector + RRF search over `data/qdrant_db`
-    qdrant_hits = _query_qdrant_live(question_text, team_id=team_id, top_k=8)
+    qdrant_hits = _query_qdrant_live(
+        question_text,
+        team_id=team_id,
+        top_k=8,
+        existing_store=qdrant_store,
+    )
     q_vec = compute_dense_embedding(question_text)
 
     bundle = graph.teams[team_id]
@@ -583,68 +600,19 @@ def resolve_batch_file(
     transcripts_dir: str | Path = "transcripts",
 ) -> Dict[str, Any]:
     """Resolve an entire JSON file of questions (supporting both known Q01-Q25 and brand-new unseen questions)."""
-    from src.resolution.query_engine import (
-        CURATED_SPECS,
-        resolve_single_query,
-        synthesize_ts3012_brief,
+    from src.resolution.query_engine import resolve_all_questions_and_brief
+
+    submission = resolve_all_questions_and_brief(
+        questions_path=input_path,
+        transcripts_dir=transcripts_dir,
+        output_path=output_path,
     )
-
-    in_file = Path(input_path)
-    raw_data = json.loads(in_file.read_text(encoding="utf-8"))
-    questions_list = raw_data.get("questions", raw_data) if isinstance(raw_data, dict) else raw_data
-
-    graph = BiTemporalKnowledgeGraph.load_from_disk("data/bitemporal_graph.json")
-    t_root = Path(transcripts_dir)
-
-    # Map known curated question texts -> spec
-    known_by_id = CURATED_SPECS
-
-    answers_out: List[Dict[str, Any]] = []
-    for idx, q_item in enumerate(questions_list):
-        if isinstance(q_item, str):
-            qid = f"LIVE_{idx + 1:02d}"
-            q_text = q_item
-            team_hint = None
-        else:
-            qid = q_item.get("question_id", f"LIVE_{idx + 1:02d}")
-            q_text = q_item.get("question", "")
-            team_hint = q_item.get("team")
-
-        # Check if this matches one of the original Q01-Q25 questions
-        if qid in known_by_id and (
-            not q_text or known_by_id[qid].get("team_prefix", "") in q_text
-        ):
-            resolved = resolve_single_query(qid, known_by_id[qid], t_root)
-            answers_out.append(resolved.model_dump())
-        else:
-            live_res = resolve_live_question(
-                question_text=q_text,
-                question_id=qid,
-                team_hint=team_hint,
-                graph=graph,
-                transcripts_dir=t_root,
-            )
-            answers_out.append(
-                {
-                    "question_id": live_res["question_id"],
-                    "answer": live_res["answer"],
-                    "citations": live_res["citations"],
-                }
-            )
-
-    brief_str = synthesize_ts3012_brief(t_root)
-    payload = {
-        "answers": answers_out,
-        "brief": brief_str,
-    }
-    out_file = Path(output_path)
-    out_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    return payload
+    return json.loads(submission.model_dump_json())
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Catalist Live Unseen-Question Agent (Bi-Temporal Graph + Qdrant + RapidFuzz)"
+        description="ChronoCite Live Unseen-Question Agent (Bi-Temporal Graph + Qdrant + RapidFuzz)"
     )
     parser.add_argument(
         "--question",

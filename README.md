@@ -1,4 +1,6 @@
-# Catalist Temporal RAG & Bi-Temporal Knowledge Graph Pipeline
+# ChronoCite Temporal RAG & Bi-Temporal Knowledge Graph Pipeline
+
+**Live demo:** [chronocite.vercel.app](https://chronocite.vercel.app)
 
 An autonomous, bi-temporal Retrieval-Augmented Generation (RAG) system engineered over the **138 AMI Meeting Corpus transcripts** (`35` design teams, `676,245` words) to resolve multi-hop chronological queries with deterministic single-turn verbatim citations, synthesize point-in-time executive briefings (`TS3012`), and self-evaluate via **DeepEval** and **Pytest**.
 
@@ -7,22 +9,22 @@ An autonomous, bi-temporal Retrieval-Augmented Generation (RAG) system engineere
 ## 1. Architectural Highlights
 
 1. **Strict Model-vs-Code Boundary (`RapidFuzz` Deterministic Citation Gate)**:
-   - The LLM is categorically prohibited from writing the final `quote` string in [`answers.json`](file:///d:/Catalist_Project/answers.json).
-   - Every candidate citation is routed through [`locate_verbatim_quote()`](file:///d:/Catalist_Project/src/citation/verbatim_extractor.py#L140-L246) in [`src/citation/verbatim_extractor.py`](file:///d:/Catalist_Project/src/citation/verbatim_extractor.py), which executes disfluency-aware character-offset alignment (`rapidfuzz.fuzz.partial_ratio >= 95.0`) against the raw `.txt` files and slices the exact character range—preserving 100% of spoken disfluencies (`"um"`, `"uh"`) and AMI corpus notation (`L_C_D_`, `T_V_`).
+   - The LLM is categorically prohibited from writing the final `quote` string in [`answers.json`](answers.json).
+   - Every candidate citation is routed through [`locate_verbatim_quote()`](src/citation/verbatim_extractor.py#L140-L246) in [`src/citation/verbatim_extractor.py`](src/citation/verbatim_extractor.py), which executes disfluency-aware character-offset alignment (`rapidfuzz.fuzz.partial_ratio >= 95.0`) against the raw `.txt` files and slices the exact character range—preserving 100% of spoken disfluencies (`"um"`, `"uh"`) and AMI corpus notation (`L_C_D_`, `T_V_`).
 2. **Bi-Temporal Knowledge Graph (`valid_from` & `invalid_at`)**:
-   - Implemented in [`src/graph/bitemporal_graph.py`](file:///d:/Catalist_Project/src/graph/bitemporal_graph.py) following the Graphiti/Zep bi-temporal paradigm.
+   - Implemented in [`src/graph/bitemporal_graph.py`](src/graph/bitemporal_graph.py) following the Graphiti/Zep bi-temporal paradigm.
    - Tracks both **transaction time** (`created_at`, `deleted_at`) and **domain validity intervals** (`[valid_from, invalid_at)` where `a=1.0, b=2.0, c=3.0, d=4.0`), mutating superseded decision edges with `invalid_at = t_supersede` and linking evolution chains via explicit `SUPERSEDES` / `SUPERSEDED_BY` relationships (`1,191` nodes, `1,612` edges, `488` decisions: `352` active frontier, `136` superseded historical states, `109` evolution chains).
 3. **Distributed Subagent Ingestion (`invoke_subagent`)**:
-   - Engineered in [`src/ingestion/subagent_orchestrator.py`](file:///d:/Catalist_Project/src/ingestion/subagent_orchestrator.py) to partition the 35 teams across 5 parallel `ami-extractor` worker subagents and index `35,381` diarization-preserving chunks into Qdrant (`data/qdrant_db`).
+   - Engineered in [`src/ingestion/subagent_orchestrator.py`](src/ingestion/subagent_orchestrator.py) to partition the 35 teams across 5 parallel `ami-extractor` worker subagents and index `35,381` diarization-preserving chunks into Qdrant (`data/qdrant_db`).
 4. **Automated DeepEval Self-Evaluation (`tests/test_agent.py`)**:
-   - Evaluates 10 novel multi-hop chronological questions (`CQ01`–`CQ10` in [`src/evaluation/custom_benchmark.py`](file:///d:/Catalist_Project/src/evaluation/custom_benchmark.py)) using `FaithfulnessMetric` and `HallucinationMetric`, verifying both positive multi-hop recall (`CQ01`–`CQ07`) and 3 diagnostic failure modes (`CQ08`–`CQ10`), alongside full schema and substring verification of [`answers.json`](file:///d:/Catalist_Project/answers.json).
+   - Evaluates 10 novel multi-hop chronological questions (`CQ01`–`CQ10` in [`src/evaluation/custom_benchmark.py`](src/evaluation/custom_benchmark.py)) using `FaithfulnessMetric` and `HallucinationMetric`, verifying both positive multi-hop recall (`CQ01`–`CQ07`) and 3 diagnostic failure modes (`CQ08`–`CQ10`), alongside full schema and substring verification of [`answers.json`](answers.json).
 
 ---
 
 ## 2. Repository Structure
 
 ```text
-d:\Catalist_Project\
+chronocite/
 ├── AGENTS.md                                      # Principal Data Engineer architectural doctrines
 ├── README.md                                      # Setup, architecture, and execution guide
 ├── WRITEUP.md                                     # 1-page technical write-up, scaling math & failure post-mortems
@@ -72,7 +74,7 @@ python -m pip install qdrant-client rapidfuzz deepeval pydantic neo4j networkx p
 
 ## 4. End-to-End Execution Pipeline
 
-Each phase of the pipeline can be executed standalone or end-to-end from the repository root (`d:\Catalist_Project`):
+Each phase of the pipeline can be executed standalone or end-to-end from the repository root (`chronocite/`):
 
 ### Phase 1: Transcript Parsing, Subagent Normalization & Qdrant Indexing
 Parses all 138 transcripts (`676,245` words, `70,405` speaker turns), validates all 35 subagent extraction bundles in `data/extracted/*.json`, and indexes `35,381` overlapping window chunks + atomic decision points into `data/qdrant_db`:
@@ -97,14 +99,14 @@ python -m src.citation.verbatim_extractor
 ```
 
 ### Phase 4: Query Resolution (`Q01`–`Q25`) & Team `TS3012` Brief Generation
-Executes hybrid Qdrant + Bi-Temporal Graph resolution across `questions.json`, enforces single-turn verbatim citation extraction (`>= 6` words, `>= 2` meetings per question), synthesizes the point-in-time brief for Team `TS3012`, and writes the validated [`answers.json`](file:///d:/Catalist_Project/answers.json):
+Executes hybrid Qdrant + Bi-Temporal Graph resolution across `questions.json`, enforces single-turn verbatim citation extraction (`>= 6` words, `>= 2` meetings per question), synthesizes the point-in-time brief for Team `TS3012`, and writes the validated [`answers.json`](answers.json):
 
 ```powershell
 python -m src.resolution.query_engine
 ```
 
 ### Phase 5: Self-Evaluation via DeepEval & Pytest
-Runs the 10-question custom multi-hop benchmark (`CQ01`–`CQ10`), evaluates `FaithfulnessMetric` and `HallucinationMetric` via DeepEval, verifies the 3 diagnostic failure modes (`CQ08`, `CQ09`, `CQ10`), and validates [`answers.json`](file:///d:/Catalist_Project/answers.json):
+Runs the 10-question custom multi-hop benchmark (`CQ01`–`CQ10`), evaluates `FaithfulnessMetric` and `HallucinationMetric` via DeepEval, verifies the 3 diagnostic failure modes (`CQ08`, `CQ09`, `CQ10`), and validates [`answers.json`](answers.json):
 
 ```powershell
 python -m pytest tests/test_agent.py -v

@@ -1,10 +1,10 @@
-"""DeepEval + Pytest Self-Evaluation Suite for the Catalist Temporal RAG Agent (Phase 5).
+"""DeepEval + Pytest Self-Evaluation Suite for the ChronoCite Temporal RAG Agent (Phase 5).
 
 Evaluates the 10 novel multi-hop chronological benchmark questions (CQ01-CQ10) using:
 - `deepeval.test_case.LLMTestCase`
 - `deepeval.metrics.FaithfulnessMetric`
 - `deepeval.metrics.HallucinationMetric`
-- A deterministic, offline-capable `DeepEvalBaseLLM` judge (`CatalistDeterministicJudge`)
+- A deterministic, offline-capable `DeepEvalBaseLLM` judge (`ChronoCiteDeterministicJudge`)
   that extracts atomic claims from `actual_output`, cross-checks them against
   `retrieval_context` and `context`, and scores both passing multi-hop queries (CQ01-CQ07)
   and the 3 honest architectural failure modes (CQ08, CQ09, CQ10).
@@ -28,7 +28,7 @@ from src.citation.verbatim_extractor import verify_citation_in_transcript
 from src.evaluation.custom_benchmark import run_custom_benchmark_evaluation
 
 
-class CatalistDeterministicJudge(DeepEvalBaseLLM):
+class ChronoCiteDeterministicJudge(DeepEvalBaseLLM):
     """Deterministic DeepEval LLM Judge for reproducible offline CI/CD evaluation.
 
     Implements `DeepEvalBaseLLM` (`load_model`, `generate`, `a_generate`, `get_model_name`)
@@ -36,7 +36,7 @@ class CatalistDeterministicJudge(DeepEvalBaseLLM):
     `FaithfulnessScoreReason`, `HallucinationScoreReason`) used by DeepEval 4.x.
     """
 
-    def __init__(self, model_name: str = "catalist-deterministic-verifier-v1") -> None:
+    def __init__(self, model_name: str = "chronocite-deterministic-verifier-v1") -> None:
         self._model_name = model_name
 
     def load_model(self) -> str:
@@ -172,7 +172,7 @@ class CatalistDeterministicJudge(DeepEvalBaseLLM):
 def benchmark_results() -> List[Dict[str, Any]]:
     """Run the 10-question custom multi-hop benchmark and return structured telemetry."""
     results = run_custom_benchmark_evaluation()
-    judge = CatalistDeterministicJudge()
+    judge = ChronoCiteDeterministicJudge()
 
     # Score every benchmark item with DeepEval FaithfulnessMetric and HallucinationMetric
     for item in results:

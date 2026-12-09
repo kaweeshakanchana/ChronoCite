@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1206.1829999999998 1035.1999999999998" width="1206.1829999999998" height="1035.1999999999998" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="P1" data-label="Phase 1: Provisioning &amp; Distributed Ingestion">
+  <rect x="69.97375000000008" y="40" width="978.1509999999994" height="280.70000000000005" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="69.97375000000008" y="40" width="978.1509999999994" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="81.97375000000008" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Phase 1: Provisioning &amp; Distributed Ingestion</text>
+</g>
+<g class="subgraph" data-id="P2" data-label="Phase 2: Bi-Temporal Knowledge Graph">
+  <rect x="359.3997499999999" y="380.70000000000005" width="428.148" height="195.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="359.3997499999999" y="380.70000000000005" width="428.148" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="371.3997499999999" y="394.70000000000005" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Phase 2: Bi-Temporal Knowledge Graph</text>
+</g>
+<g class="subgraph" data-id="P3" data-label="Phase 3: Deterministic Citation Boundary">
+  <rect x="132.4784999999999" y="872.3" width="316.25699999999995" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="132.4784999999999" y="872.3" width="316.25699999999995" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="144.4784999999999" y="886.3" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Phase 3: Deterministic Citation Boundary</text>
+</g>
+<g class="subgraph" data-id="P4" data-label="Phase 4: Query Resolution &amp; TS3012 Briefing">
+  <rect x="362.72608333333307" y="636.5" width="544.781" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="362.72608333333307" y="636.5" width="544.781" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="374.72608333333307" y="650.5" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Phase 4: Query Resolution &amp; TS3012 Briefing</text>
+</g>
+<g class="subgraph" data-id="P5_6" data-label="Phases 5 &amp; 6: DeepEval Verification &amp; Deliverables">
+  <rect x="522.39" y="793.4000000000001" width="496.3199999999998" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="522.39" y="793.4000000000001" width="496.3199999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="534.39" y="807.4000000000001" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Phases 5 &amp; 6: DeepEval Verification &amp; Deliverables</text>
+</g>
+<polyline class="edge" data-from="FACTS" data-to="BITEMP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="829.9752499999996,294.20000000000005 829.9752499999997,362.70000000000005 573.4737499999999,362.70000000000005 573.47375,424.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RAW" data-to="SKILL" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="Exact Substring Slicing (Single Turn, &gt;= 6 Words)" points="276.40924999999993,120.9 276.40924999999993,132.9 85.97375000000008,132.9 85.97375000000008,786 159.5,786 159.5,854.3 243.23083333333324,854.3 243.2308333333332,919.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="QDRANT" data-to="RESOLVER" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="348.3997499999999,308.20000000000005 348.3997499999999,620.5 477.50608333333304,620.5 477.50608333333304,680.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="GRAPH" data-to="RESOLVER" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="573.4737499999999,560.5 573.4737499999999,620.5 477.50608333333304,620.5 477.50608333333304,680.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RESOLVER" data-to="SKILL" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Semantic Target + meeting_id" points="477.50608333333304,717.4 477.50608333333304,785.9999999999999 421.71399999999994,785.9999999999999 421.71399999999994,854.2999999999998 337.98316666666653,854.2999999999998 337.98316666666653,919.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SKILL" data-to="JSON" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Verified Verbatim Quote" points="290.60699999999986,956.1999999999999 290.60699999999986,987.1999999999998 1106.2099999999996,987.1999999999998 1106.2099999999996,618.4999999999999 747.896583333333,618.4999999999999 747.8965833333331,680.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JSON" data-to="DEEPEVAL" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="747.896583333333,717.4 747.896583333333,775.3999999999999 770.55,775.3999999999999 770.55,837.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RAW" data-to="PARSER" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="348.3997499999999,120.9 348.3997499999999,168.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RAW" data-to="SUB" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="420.3902499999999,120.9 420.3902499999999,132.9 829.9752499999997,132.9 829.9752499999997,168.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PARSER" data-to="QDRANT" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="348.3997499999999,205.8 348.3997499999999,257.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SUB" data-to="FACTS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="829.9752499999997,205.8 829.9752499999997,257.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BITEMP" data-to="GRAPH" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="573.4737499999999,461.6 573.4737499999999,509.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DEEPEVAL" data-to="DOCS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="770.55,874.3000000000001 770.55,919.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="RAW" data-to="SKILL" data-label="Exact Substring Slicing (Single Turn, &gt;= 6 Words)">
+  <rect x="36" y="793" width="246.93399999999997" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="159.46699999999998" y="808.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Exact Substring Slicing (Single Turn, &gt;= 6 Words)</text>
+</g>
+<g class="edge-label" data-from="RESOLVER" data-to="SKILL" data-label="Semantic Target + meeting_id">
+  <rect x="344.71399999999994" y="793" width="153.67600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="421.55199999999996" y="808.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Semantic Target + meeting_id</text>
+</g>
+<g class="edge-label" data-from="SKILL" data-to="JSON" data-label="Verified Verbatim Quote">
+  <rect x="1042.7099999999998" y="949.9000000000001" width="126.946" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1106.1829999999998" y="965.0500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Verified Verbatim Quote</text>
+</g>
+<g class="node" data-id="RAW" data-label="138 Raw AMI Transcripts (transcripts/*.txt)" data-shape="rectangle">
+  <rect x="204.4187499999999" y="84" width="287.962" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="348.3997499999999" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">138 Raw AMI Transcripts (transcripts/*.txt)</text>
+</g>
+<g class="node" data-id="PARSER" data-label="Deterministic Turn Parser (Plain Python)" data-shape="rectangle">
+  <rect x="209.60574999999992" y="168.9" width="277.58799999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="348.3997499999999" y="187.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Deterministic Turn Parser (Plain Python)</text>
+</g>
+<g class="node" data-id="SUB" data-label="Parallel Subagent Pool (invoke_subagent)" data-shape="rectangle">
+  <rect x="686.3647499999997" y="168.9" width="287.221" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="829.9752499999997" y="187.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Parallel Subagent Pool (invoke_subagent)</text>
+</g>
+<g class="node" data-id="QDRANT" data-label="Qdrant Vector Store (Filterable HNSW: meeting_id, speaker_id, temporal_order)" data-shape="cylinder">
+  <rect x="96.97375000000008" y="264.3" width="502.8519999999997" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="96.97375000000008" y1="264.3" x2="96.97375000000008" y2="301.20000000000005" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="599.8257499999997" y1="264.3" x2="599.8257499999997" y2="301.20000000000005" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="348.3997499999999" cy="301.20000000000005" rx="251.42599999999985" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="348.3997499999999" cy="264.3" rx="251.42599999999985" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="348.3997499999999" y="282.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Qdrant Vector Store (Filterable HNSW: meeting_id, speaker_id, temporal_order)</text>
+</g>
+<g class="node" data-id="FACTS" data-label="Extracted Atomic Decisions, Roles, Costs, Actions &amp; Objections" data-shape="rectangle">
+  <rect x="627.8257499999997" y="257.3" width="404.2989999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="829.9752499999996" y="275.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Extracted Atomic Decisions, Roles, Costs, Actions &amp; Objections</text>
+</g>
+<g class="node" data-id="BITEMP" data-label="Supersession Engine (valid_from, invalid_at, SUPERSEDES)" data-shape="rectangle">
+  <rect x="375.3997499999999" y="424.70000000000005" width="396.148" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="573.4737499999999" y="443.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Supersession Engine (valid_from, invalid_at, SUPERSEDES)</text>
+</g>
+<g class="node" data-id="GRAPH" data-label="Bi-Temporal Graph Store (Neo4j + Embedded Graph Engine)" data-shape="cylinder">
+  <rect x="379.10474999999997" y="516.6" width="388.73799999999994" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="379.10474999999997" y1="516.6" x2="379.10474999999997" y2="553.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="767.8427499999999" y1="516.6" x2="767.8427499999999" y2="553.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="573.4737499999999" cy="553.5" rx="194.36899999999997" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="573.4737499999999" cy="516.6" rx="194.36899999999997" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="573.4737499999999" y="535.0500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Bi-Temporal Graph Store (Neo4j + Embedded Graph Engine)</text>
+</g>
+<g class="node" data-id="SKILL" data-label="locate_verbatim_quote (rapidfuzz &gt;= 95%)" data-shape="rectangle">
+  <rect x="148.4784999999999" y="919.3" width="284.25699999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="290.60699999999986" y="937.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">locate_verbatim_quote (rapidfuzz &gt;= 95%)</text>
+</g>
+<g class="node" data-id="RESOLVER" data-label="Hybrid Temporal Resolver" data-shape="rectangle">
+  <rect x="378.72608333333307" y="680.5" width="197.55999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="477.50608333333304" y="698.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hybrid Temporal Resolver</text>
+</g>
+<g class="node" data-id="JSON" data-label="answers.json (25 Answers + TS3012 Brief)" data-shape="rectangle">
+  <rect x="604.286083333333" y="680.5" width="287.221" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="747.896583333333" y="698.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">answers.json (25 Answers + TS3012 Brief)</text>
+</g>
+<g class="node" data-id="DEEPEVAL" data-label="DeepEval Suite (test_agent.py: 10 Custom Qs, Faithfulness &amp; Hallucination)" data-shape="rectangle">
+  <rect x="538.39" y="837.4000000000001" width="464.3199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="770.55" y="855.8500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">DeepEval Suite (test_agent.py: 10 Custom Qs, Faithfulness &amp; Hallucination)</text>
+</g>
+<g class="node" data-id="DOCS" data-label="Deliverables (README.md, WRITEUP.md, 3 Failure Post-Mortems)" data-shape="rectangle">
+  <rect x="557.2855000000001" y="919.3" width="426.5289999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="770.55" y="937.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Deliverables (README.md, WRITEUP.md, 3 Failure Post-Mortems)</text>
+</g>
+</svg>
